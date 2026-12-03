@@ -92,6 +92,35 @@ h2{font-size:20px;margin:0 0 14px;font-weight:700}
 footer{text-align:center;color:#7f9c8c;font-size:12.5px;margin-top:26px}
 footer .f{color:var(--gold);letter-spacing:3px;font-size:11px;display:block;margin-bottom:8px}
 @media(min-width:430px){h1{font-size:40px}.logo{width:128px;height:128px}}
+/* ===== مواقيت الصلاة ===== */
+.cityrow{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.cityrow .lbl{font-size:14px;color:var(--muted);white-space:nowrap}
+#city{flex:1;min-height:46px;border-radius:12px;background:#0b3a2e;color:var(--ink);border:1px solid #d9b96a55;font-family:inherit;font-size:16px;padding:0 12px}
+.pdates{text-align:center;color:var(--gold);font-size:13.5px;margin:0 0 12px}
+.ptable{display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;align-items:center;justify-content:space-between;background:#0a2b23;border:1px solid #d9b96a2e;border-radius:12px;padding:10px 14px;font-size:16px}
+.prow .pn{color:#dfe8da}
+.prow .pt{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.prow .bdg{font-size:11px;color:#0f2a22;background:var(--gold);border-radius:999px;padding:1px 8px;margin-inline-start:8px}
+.prow.nx{background:linear-gradient(180deg,#12503f,#0e4034);border-color:#d9b96a88}
+.prow.nx .pt{color:var(--gold)}
+.pnext{text-align:center;font-size:14px;color:var(--gold);margin:12px 0 0;font-variant-numeric:tabular-nums}
+/* ===== آية / ذكر اليوم ===== */
+.verse h2{text-align:center}
+.qtext{font-family:'Traditional Arabic','Noto Naskh Arabic','Amiri',serif;font-size:21px;line-height:2.05;text-align:center;margin:0 0 10px;color:#f8f3e2}
+.src{text-align:center;color:var(--gold);font-size:13px;margin:0}
+/* ===== شريط الصور ===== */
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 0 8px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots figure{flex:0 0 64%;margin:0;scroll-snap-align:center}
+.shots img{width:100%;height:auto;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #d9b96a55;display:block;background:#0b3a2e}
+.shots figcaption{text-align:center;font-size:12px;color:var(--muted);margin-top:7px}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#d9b96a44;display:block;transition:width .2s}
+.dots i.on{background:var(--gold);width:18px;border-radius:999px}
+/* ===== رابط التحميل البديل ===== */
+.backup{text-align:center;color:var(--muted);font-size:13px;margin:9px 0 0}
+.backup a{color:#cfe3d6;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -110,13 +139,56 @@ footer .f{color:var(--gold);letter-spacing:3px;font-size:11px;display:block;marg
   <div class="card">
     <a class="btn primary" href="https://github.com/tawqalnajah/tawq-alnajah/releases/download/v1.6.6-candidate/tawq-alnajah-v1.6.6-candidate.apk">تحميل التطبيق</a>
     <p class="meta">أندرويد • الإصدار ١٫٦٫٦ • ١٫٨ ميجا</p>
+    <p class="backup">لو الرابط مش فتح: <a href="https://tawqalnajah.github.io/downloads/tawq-alnajah-v1.6.6.apk">رابط تحميل بديل</a></p>
   </div>
 
   <div class="card">
     <a class="btn secondary" href="https://github.com/tawqalnajah/tawq-alnajah/releases/download/game-v3.0.6-candidate/tahaddi-tawq-alnajah-v3.0.6-candidate.apk">تحميل لعبة تحدي طوق النجاة</a>
     <p class="meta">أندرويد • الإصدار ٣٫٠٫٦ • ١ ميجا</p>
+    <p class="backup">لو الرابط مش فتح: <a href="https://tawqalnajah.github.io/downloads/tahaddi-tawq-alnajah-v3.0.6.apk">رابط تحميل بديل</a></p>
   </div>
   <!-- ================================================================== -->
+
+  <!-- ====== مواقيت الصلاة ====== -->
+  <div class="card">
+    <h2>مواقيت الصلاة</h2>
+    <div class="cityrow">
+      <span class="lbl">المدينة</span>
+      <select id="city" aria-label="اختر المدينة"></select>
+    </div>
+    <p class="dates" id="pdate"></p>
+    <div class="ptable" id="ptable"></div>
+    <p class="pnext" id="pnext"></p>
+    <p class="note">طريقة الحساب: الهيئة المصرية العامة للمساحة (الفجر ١٩٫٥°، العشاء ١٧٫٥°)، والعصر على مذهب الشافعي. الأوقات محسوبة على جهازك وبتوقيت مصر، فخلّي ساعة الموبايل مظبوطة.</p>
+  </div>
+
+  <!-- ====== آية اليوم ====== -->
+  <div class="card verse">
+    <h2>آية اليوم</h2>
+    <p class="qtext" id="ayahT"></p>
+    <p class="src" id="ayahS"></p>
+  </div>
+
+  <!-- ====== ذكر اليوم ====== -->
+  <div class="card verse">
+    <h2>ذكر اليوم</h2>
+    <p class="qtext" id="dhikrT"></p>
+    <p class="src" id="dhikrS"></p>
+  </div>
+
+  <!-- ====== صور من التطبيق ====== -->
+  <div class="card">
+    <h2>من جوه التطبيق</h2>
+    <div class="shots" id="shots">
+      <figure><img src="shots/clock.webp" alt="شاشة الساعة ومواقيت الصلاة" width="700" height="1515" loading="lazy"><figcaption>الساعة ومواقيت الصلاة</figcaption></figure>
+      <figure><img src="shots/prayer.webp" alt="صفحة مواقيت الصلاة" width="700" height="1515" loading="lazy"><figcaption>مواقيت الصلاة</figcaption></figure>
+      <figure><img src="shots/adhkar.webp" alt="صفحة الأذكار" width="700" height="1515" loading="lazy"><figcaption>الأذكار</figcaption></figure>
+      <figure><img src="shots/wird.webp" alt="صفحة ورد القرآن" width="700" height="1515" loading="lazy"><figcaption>ورد القرآن</figcaption></figure>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+
+
 
   <div class="card">
     <h2>طريقة التثبيت في ٣ خطوات</h2>
@@ -142,5 +214,115 @@ footer .f{color:var(--gold);letter-spacing:3px;font-size:11px;display:block;marg
   </footer>
 
 </div>
+<script>
+(function(){
+  var DATA={"cities": [["الحسينية، الشرقية", 30.8595, 31.914], ["الزقازيق", 30.5877, 31.502], ["القاهرة", 30.0444, 31.2357], ["الجيزة", 30.0131, 31.2089], ["الإسكندرية", 31.2001, 29.9187], ["بورسعيد", 31.2653, 32.3019], ["السويس", 29.9668, 32.5498], ["الإسماعيلية", 30.5965, 32.2715], ["دمياط", 31.4165, 31.8133], ["المنصورة", 31.0409, 31.3785], ["طنطا", 30.7865, 31.0004], ["المحلة الكبرى", 30.9758, 31.1636], ["شبين الكوم", 30.5526, 31.0091], ["بنها", 30.4592, 31.1786], ["كفر الشيخ", 31.1107, 30.9388], ["دمنهور", 31.0341, 30.4682], ["الفيوم", 29.3084, 30.8428], ["بني سويف", 29.0661, 31.0994], ["المنيا", 28.1099, 30.7503], ["أسيوط", 27.1809, 31.1837], ["سوهاج", 26.5569, 31.6948], ["قنا", 26.1551, 32.716], ["الأقصر", 25.6872, 32.6396], ["أسوان", 24.0889, 32.8998], ["الغردقة", 27.2579, 33.8116], ["شرم الشيخ", 27.9158, 34.3299], ["مرسى مطروح", 31.3543, 27.2373], ["العريش", 31.1325, 33.8033], ["الطور", 28.2339, 33.6227], ["الخارجة", 25.4515, 30.5466]], "ayat": [{"t": "فَٱذْكُرُونِىٓ أَذْكُرْكُمْ وَٱشْكُرُوا۟ لِى وَلَا تَكْفُرُونِ", "r": "سورة البقرة: 152"}, {"t": "وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ ٱلدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا۟ لِى وَلْيُؤْمِنُوا۟ بِى لَعَلَّهُمْ يَرْشُدُونَ", "r": "سورة البقرة: 186"}, {"t": "وَمِنْهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةًۭ وَفِى ٱلْءَاخِرَةِ حَسَنَةًۭ وَقِنَا عَذَابَ ٱلنَّارِ", "r": "سورة البقرة: 201"}, {"t": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ", "r": "سورة آل عمران: 8"}, {"t": "فَبِمَا رَحْمَةٍۢ مِّنَ ٱللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ ۖ فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِى ٱلْأَمْرِ ۖ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى ٱللَّهِ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ", "r": "سورة آل عمران: 159"}, {"t": "ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ", "r": "سورة الرعد: 28"}, {"t": "وَقُل رَّبِّ أَدْخِلْنِى مُدْخَلَ صِدْقٍۢ وَأَخْرِجْنِى مُخْرَجَ صِدْقٍۢ وَٱجْعَل لِّى مِن لَّدُنكَ سُلْطَٰنًۭا نَّصِيرًۭا", "r": "سورة الإسراء: 80"}, {"t": "فَتَعَٰلَى ٱللَّهُ ٱلْمَلِكُ ٱلْحَقُّ ۗ وَلَا تَعْجَلْ بِٱلْقُرْءَانِ مِن قَبْلِ أَن يُقْضَىٰٓ إِلَيْكَ وَحْيُهُۥ ۖ وَقُل رَّبِّ زِدْنِى عِلْمًۭا", "r": "سورة طه: 114"}, {"t": "وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبًۭا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِى ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبْحَٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّٰلِمِينَ", "r": "سورة الأنبياء: 87"}, {"t": "وَقُل رَّبِّ ٱغْفِرْ وَٱرْحَمْ وَأَنتَ خَيْرُ ٱلرَّٰحِمِينَ", "r": "سورة المؤمنون: 118"}, {"t": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّٰتِنَا قُرَّةَ أَعْيُنٍۢ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", "r": "سورة الفرقان: 74"}, {"t": "ٱتْلُ مَآ أُوحِىَ إِلَيْكَ مِنَ ٱلْكِتَٰبِ وَأَقِمِ ٱلصَّلَوٰةَ ۖ إِنَّ ٱلصَّلَوٰةَ تَنْهَىٰ عَنِ ٱلْفَحْشَآءِ وَٱلْمُنكَرِ ۗ وَلَذِكْرُ ٱللَّهِ أَكْبَرُ ۗ وَٱللَّهُ يَعْلَمُ مَا تَصْنَعُونَ", "r": "سورة العنكبوت: 45"}, {"t": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ ٱللَّهَ ذِكْرًۭا كَثِيرًۭا", "r": "سورة الأحزاب: 41"}, {"t": "إِنَّمَآ أَمْرُهُۥٓ إِذَآ أَرَادَ شَيْـًٔا أَن يَقُولَ لَهُۥ كُن فَيَكُونُ", "r": "سورة يس: 82"}, {"t": "۞ قُلْ يَٰعِبَادِىَ ٱلَّذِينَ أَسْرَفُوا۟ عَلَىٰٓ أَنفُسِهِمْ لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ ۚ إِنَّ ٱللَّهَ يَغْفِرُ ٱلذُّنُوبَ جَمِيعًا ۚ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ", "r": "سورة الزمر: 53"}, {"t": "وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ ۚ إِنَّ ٱلَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِى سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ", "r": "سورة غافر: 60"}, {"t": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ", "r": "سورة الرحمن: 13"}, {"t": "هُوَ ٱللَّهُ ٱلَّذِى لَآ إِلَٰهَ إِلَّا هُوَ ۖ عَٰلِمُ ٱلْغَيْبِ وَٱلشَّهَٰدَةِ ۖ هُوَ ٱلرَّحْمَٰنُ ٱلرَّحِيمُ", "r": "سورة الحشر: 22"}, {"t": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا", "r": "سورة الشرح: 5"}, {"t": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا", "r": "سورة الشرح: 6"}], "duas": [{"t": "وَمِنْهُمْ مَنْ يَقُولُ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "s": "البقرة ٢٠١"}, {"t": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ", "s": "آل عمران ٨"}, {"t": "وَمَا كَانَ قَوْلَهُمْ إِلَّا أَنْ قَالُوا رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ", "s": "آل عمران ١٤٧"}, {"t": "الَّذِينَ قَالَ لَهُمُ النَّاسُ إِنَّ النَّاسَ قَدْ جَمَعُوا لَكُمْ فَاخْشَوْهُمْ فَزَادَهُمْ إِيمَانًا وَقَالُوا حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", "s": "آل عمران ١٧٣"}, {"t": "قَالَا رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ", "s": "الأعراف ٢٣"}, {"t": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ", "s": "إبراهيم ٤٠"}, {"t": "وَقُلْ رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَلْ لِي مِنْ لَدُنْكَ سُلْطَانًا نَصِيرًا", "s": "الإسراء ٨٠"}, {"t": "إِذْ أَوَى الْفِتْيَةُ إِلَى الْكَهْفِ فَقَالُوا رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا", "s": "الكهف ١٠"}, {"t": "قَالَ رَبِّ اشْرَحْ لِي صَدْرِي", "s": "طه ٢٥-٢٨"}, {"t": "فَتَعَالَى اللَّهُ الْمَلِكُ الْحَقُّ ۗ وَلَا تَعْجَلْ بِالْقُرْآنِ مِنْ قَبْلِ أَنْ يُقْضَىٰ إِلَيْكَ وَحْيُهُ ۖ وَقُلْ رَبِّ زِدْنِي عِلْمًا", "s": "طه ١١٤"}, {"t": "وَذَا النُّونِ إِذْ ذَهَبَ مُغَاضِبًا فَظَنَّ أَنْ لَنْ نَقْدِرَ عَلَيْهِ فَنَادَىٰ فِي الظُّلُمَاتِ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", "s": "الأنبياء ٨٧"}, {"t": "وَقُلْ رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ", "s": "المؤمنون ٩٧-٩٨"}, {"t": "وَقُلْ رَبِّ اغْفِرْ وَارْحَمْ وَأَنْتَ خَيْرُ الرَّاحِمِينَ", "s": "المؤمنون ١١٨"}, {"t": "وَالَّذِينَ يَقُولُونَ رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا", "s": "الفرقان ٦٥"}, {"t": "وَالَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا", "s": "الفرقان ٧٤"}, {"t": "الَّذِينَ إِذَا أَصَابَتْهُمْ مُصِيبَةٌ قَالُوا إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ", "s": "البقرة ١٥٦"}, {"t": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ", "s": "البخاري ٦٣٦٩"}, {"t": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى", "s": "مسلم ٢٧٢١"}, {"t": "اللَّهُمَّ أَصْلِحْ لِي دِينِي الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي", "s": "مسلم ٢٧٢٠"}, {"t": "اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ", "s": "مسلم ٢٦٥٥"}, {"t": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ", "s": "الترمذي ٢١٤٠"}, {"t": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا", "s": "مسلم ٢٧٢٢"}, {"t": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ", "s": "مسلم ٢٧٣٩"}, {"t": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ، وَالْجُنُونِ، وَالْجُذَامِ، وَمِنْ سَيِّئِ الْأَسْقَامِ", "s": "أبو داود ١٥٥٤"}]};
+  var CITIES=DATA.cities, AYAT=DATA.ayat, DHIKR=DATA.duas;
+  var ARD='٠١٢٣٤٥٦٧٨٩';
+  function ard(v){return String(v).replace(/[0-9]/g,function(d){return ARD[+d]})}
+  var D=Math.PI/180;
+  function fixA(a){a%=360;return a<0?a+360:a}
+  function fixH(h){h%=24;return h<0?h+24:h}
+  function julian(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+  function sunPos(jd){var d=jd-2451545.0,g=fixA(357.529+0.98560028*d),q=fixA(280.459+0.98564736*d),L=fixA(q+1.915*Math.sin(g*D)+0.020*Math.sin(2*g*D)),e=23.439-0.00000036*d;var RA=Math.atan2(Math.cos(e*D)*Math.sin(L*D),Math.cos(L*D))/D/15;return{decl:Math.asin(Math.sin(e*D)*Math.sin(L*D))/D,eqt:q/15-fixH(RA)}}
+  function midDay(jd,t){return fixH(12-sunPos(jd+t).eqt)}
+  function angleTime(ang,jd,lat,t,ccw){var decl=sunPos(jd+t).decl,noon=midDay(jd,t);var cosT=(-Math.sin(ang*D)-Math.sin(decl*D)*Math.sin(lat*D))/(Math.cos(decl*D)*Math.cos(lat*D));if(cosT>1||cosT<-1)return null;var T=Math.acos(cosT)/D/15;return noon+(ccw?-T:T)}
+  function asrT(f,jd,lat,t){var decl=sunPos(jd+t).decl;var ang=-Math.atan(1/(f+Math.tan(Math.abs(lat-decl)*D)))/D;return angleTime(ang,jd,lat,t)}
+  function times(lat,lng,y,m,d,tz){
+    var jd=julian(y,m,d)-lng/(15*24);
+    function all(t){return{fajr:angleTime(19.5,jd,lat,t.fajr/24,1),sunrise:angleTime(0.833,jd,lat,t.sunrise/24,1),dhuhr:midDay(jd,t.dhuhr/24),asr:asrT(1,jd,lat,t.asr/24),maghrib:angleTime(0.833,jd,lat,t.maghrib/24),isha:angleTime(17.5,jd,lat,t.isha/24)}}
+    var t0={fajr:5,sunrise:6,dhuhr:12,asr:13,maghrib:18,isha:18},r=all(t0);
+    var t1={fajr:r.fajr||5,sunrise:r.sunrise||6,dhuhr:r.dhuhr||12,asr:r.asr||13,maghrib:r.maghrib||18,isha:r.isha||18};
+    r=all(t1);
+    function adj(h){return h==null?null:fixH(h+tz-lng/15)}
+    return{fajr:adj(r.fajr),sunrise:adj(r.sunrise),dhuhr:adj(r.dhuhr),asr:adj(r.asr),maghrib:adj(r.maghrib),isha:adj(r.isha)};
+  }
+  function cairoOffset(date){
+    try{
+      var p=new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Cairo',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(date);
+      var o={};p.forEach(function(x){o[x.type]=x.value});
+      var asUTC=Date.UTC(+o.year,+o.month-1,+o.day,(+o.hour)%24,+o.minute,+o.second);
+      return Math.round((asUTC-(date.getTime()-date.getMilliseconds()))/3600000);
+    }catch(e){return 2}
+  }
+  var KEYS=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+  var NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+  function t12(h){if(h==null)return '—';var hh=Math.floor(h+1e-9),mm=Math.round((h-hh)*60);if(mm===60){hh++;mm=0}hh=(hh+24)%24;var ap=hh<12?'ص':'م',h12=hh%12||12;return ard(String(h12).padStart(2,'0')+':'+String(mm).padStart(2,'0'))+' '+ap}
+  function hms(ms){if(ms<0)ms=0;var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60);s=s%60;return ard(String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'))}
+
+  var sel=document.getElementById('city');
+  if(sel){
+    CITIES.forEach(function(c,i){var o=document.createElement('option');o.value=String(i);o.textContent=c[0];sel.appendChild(o)});
+    var saved=null;try{saved=JSON.parse(localStorage.getItem('tn_site_city'))}catch(e){}
+    var ci=(saved!=null&&CITIES[saved])?saved:2;
+    sel.value=String(ci);
+    sel.addEventListener('change',function(){ci=+sel.value;try{localStorage.setItem('tn_site_city',String(ci))}catch(e){};renderAll()});
+  }
+
+  var nextMs=0, nextName='';
+  function renderAll(){
+    if(!sel)return;
+    var c=CITIES[ci],now=new Date(),tz=cairoOffset(now);
+    var cn=new Date(now.getTime()+tz*3600000);
+    var y=cn.getUTCFullYear(),m=cn.getUTCMonth()+1,dd=cn.getUTCDate();
+    var t=times(c[1],c[2],y,m,dd,tz);
+    var cur=cn.getUTCHours()+cn.getUTCMinutes()/60+cn.getUTCSeconds()/3600;
+    var nxKey=null,nxVal=null,addDay=false;
+    for(var i=0;i<KEYS.length;i++){var v=t[KEYS[i]];if(v!=null&&v>cur){nxKey=KEYS[i];nxVal=v;break}}
+    if(!nxKey){
+      var cn2=new Date(cn.getTime()+86400000);
+      var t2=times(c[1],c[2],cn2.getUTCFullYear(),cn2.getUTCMonth()+1,cn2.getUTCDate(),tz);
+      nxKey='fajr';nxVal=t2.fajr;addDay=true;
+    }
+    var rows=KEYS.map(function(k){
+      var on=(k===nxKey&&!addDay);
+      return '<div class="prow'+(on?' nx':'')+'"><span class="pn">'+NAMES[k]+'</span>'+(on?'<span class="bdg">القادمة</span>':'')+'<span class="pt">'+t12(t[k])+'</span></div>';
+    }).join('');
+    var tbl=document.getElementById('ptable'); if(tbl)tbl.innerHTML=rows;
+    nextName=NAMES[nxKey];
+    nextMs=((addDay?24:0)+nxVal-cur)*3600000;
+    var pd=document.getElementById('pdate');
+    if(pd){
+      var g='',h='';
+      try{g=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}).format(now)}catch(e){}
+      try{h=new Intl.DateTimeFormat('ar-EG-u-ca-islamic',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}).format(now)}catch(e){}
+      pd.textContent=(h?h+' • ':'')+g+' • '+c[0];
+    }
+    tick();
+  }
+  function tick(){
+    var el=document.getElementById('pnext');
+    if(el)el.textContent='باقي على '+nextName+' '+hms(nextMs);
+    nextMs-=1000;
+    if(nextMs<0)renderAll();
+  }
+  renderAll();
+  setInterval(tick,1000);
+
+  // آية اليوم وذكر اليوم
+  var cnx=new Date();
+  var dn=Math.floor(Date.UTC(cnx.getFullYear(),cnx.getMonth(),cnx.getDate())/86400000);
+  var a=AYAT[((dn%AYAT.length)+AYAT.length)%AYAT.length];
+  var dh=DHIKR[(((dn*11+3)%DHIKR.length)+DHIKR.length)%DHIKR.length];
+  var aT=document.getElementById('ayahT'),aS=document.getElementById('ayahS'),dT=document.getElementById('dhikrT'),dS=document.getElementById('dhikrS');
+  if(aT&&a){aT.textContent=a.t;aS.textContent=a.r.replace(/[0-9]/g,function(x){return ARD[+x]})}
+  if(dT&&dh){dT.textContent=dh.t;dS.textContent='المصدر: '+dh.s}
+
+  // نقاط شريط الصور
+  var shots=document.getElementById('shots'),dots=document.getElementById('dots');
+  if(shots&&dots){
+    var n=shots.querySelectorAll('figure').length,html='';
+    for(var i=0;i<n;i++)html+='<i'+(i===0?' class="on"':'')+'></i>';
+    dots.innerHTML=html;
+    var marks=dots.querySelectorAll('i');
+    shots.addEventListener('scroll',function(){
+      var w=shots.querySelector('figure').offsetWidth+12;
+      var idx=Math.round(shots.scrollLeft/w);
+      if(idx<0)idx=0;if(idx>n-1)idx=n-1;
+      for(var j=0;j<marks.length;j++)marks[j].className=(j===idx?'on':'');
+    },{passive:true});
+  }
+})();
+</script>
 </body>
 </html>
